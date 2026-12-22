@@ -1,0 +1,28 @@
+:root {
+    --color-background: #091523;
+    --color-surface: #132B3D;
+    --color-primary: #4DE3E4;
+    --color-text: #F1F7FA;
+    --color-text-secondary: #A8BFCD;
+    --color-highlight: #FFD174;
+    --color-success: #5DE1A2;
+    --color-error: #FF757B;
+    --color-data: #5388FB;
+
+    --color-border: rgba(168, 191, 205, 0.16);
+    --color-glow: rgba(77, 227, 228, 0.15);
+
+    --font-heading: "Space Grotesk", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    --transition-fast: 150ms;
+    --transition-normal: 300ms;
+    --transition-slow: 600ms;
+
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
