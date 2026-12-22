@@ -1,0 +1,403 @@
+.fundamentals-screen {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: clamp(20px, 3vh, 42px)
+        clamp(64px, 6vw, 110px);
+    overflow: hidden;
+}
+
+.fundamentals-heading {
+    flex-shrink: 0;
+}
+
+.fundamentals-kicker {
+    display: block;
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: clamp(10px, 0.85vw, 13px);
+    letter-spacing: 0.2em;
+    color: var(--color-primary);
+}
+
+.fundamentals-heading h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 3.2vw, 54px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: var(--color-text);
+}
+
+.fundamentals-heading h1 span {
+    color: var(--color-primary);
+}
+
+.fundamentals-heading p {
+    margin-top: 12px;
+    font-size: clamp(13px, 1.25vw, 20px);
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+.fundamentals-body {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-height: 0;
+    padding: 16px 0;
+}
+
+.fundamentals-concepts {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+.fundamentals-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+}
+
+.fundamentals-diagram {
+    width: 100%;
+    max-height: calc(100% - 24px);
+    overflow: visible;
+}
+
+.fundamentals-svg-label {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.055em;
+}
+
+.fundamentals-svg-index {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.fundamentals-visual-caption {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--color-text-secondary);
+    opacity: 0.7;
+}
+
+.fundamentals-definitions {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(10px, 1.8vh, 24px);
+    min-height: 0;
+}
+
+.fundamentals-definition {
+    position: relative;
+    padding: 10px 14px;
+    border-left: 2px solid transparent;
+    border-radius: 0 8px 8px 0;
+    transition:
+        background 300ms,
+        box-shadow 300ms;
+}
+
+.fundamentals-definition-active {
+    background: rgba(168, 191, 205, 0.045);
+}
+
+.fundamentals-definition-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.fundamentals-definition-top > span {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 28px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.fundamentals-definition h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(15px, 1.55vw, 24px);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.fundamentals-definition p {
+    font-size: clamp(12px, 1.05vw, 16px);
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+}
+
+.fundamentals-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+}
+
+.fundamentals-step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.fundamentals-step-indicator > span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary);
+}
+
+.fundamentals-step-dots {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.fundamentals-step-dots button {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(168, 191, 205, 0.25);
+    transition:
+        width 300ms,
+        background 300ms,
+        box-shadow 300ms;
+}
+
+.fundamentals-step-dots button:hover {
+    background: var(--color-text-secondary);
+}
+
+.fundamentals-step-dots .fundamentals-dot-active {
+    width: 24px;
+    border-radius: 6px;
+    background: var(--color-primary);
+    box-shadow: 0 0 12px var(--color-glow);
+}
+
+.fundamentals-control-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fundamentals-back,
+.fundamentals-reveal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-primary);
+    transition:
+        background 250ms,
+        border-color 250ms,
+        opacity 250ms;
+}
+
+.fundamentals-back {
+    width: 42px;
+}
+
+.fundamentals-reveal {
+    gap: 16px;
+    padding: 0 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+
+.fundamentals-back:hover:not(:disabled),
+.fundamentals-reveal:hover:not(:disabled) {
+    background: rgba(77, 227, 228, 0.08);
+    border-color: var(--color-primary);
+}
+
+.fundamentals-back:disabled,
+.fundamentals-reveal:disabled {
+    opacity: 0.3;
+}
+
+.fundamentals-back svg,
+.fundamentals-reveal svg {
+    width: 20px;
+    height: 20px;
+}
+
+.fundamentals-comparison {
+    display: grid;
+    grid-template-columns: 1fr 48px 1fr;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 2.5vw, 36px);
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.fundamentals-perception-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.fundamentals-panel-label {
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 0.85vw, 12px);
+    letter-spacing: 0.12em;
+    color: var(--color-primary);
+}
+
+.fundamentals-landscape {
+    display: block;
+    width: 100%;
+    max-height: 28vh;
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    background: var(--color-surface);
+}
+
+.fundamentals-comparison-arrow {
+    color: var(--color-primary);
+}
+
+.fundamentals-comparison-arrow svg {
+    width: 100%;
+}
+
+.fundamentals-perception-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.fundamentals-perception-caption strong {
+    font-family: var(--font-heading);
+    font-size: clamp(16px, 1.65vw, 25px);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.fundamentals-perception-caption span {
+    font-size: clamp(12px, 1vw, 16px);
+    color: var(--color-text-secondary);
+}
+
+.fundamentals-comparison-conclusion {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding-top: 10px;
+}
+
+.fundamentals-comparison-conclusion > span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--color-primary);
+}
+
+.fundamentals-comparison-conclusion h3 {
+    margin-top: 8px;
+    font-family: var(--font-heading);
+    font-size: clamp(17px, 2vw, 30px);
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+@media (max-height: 700px) {
+    .fundamentals-screen {
+        padding-top: 16px;
+        padding-bottom: 14px;
+    }
+
+    .fundamentals-kicker {
+        margin-bottom: 6px;
+    }
+
+    .fundamentals-heading h1 {
+        font-size: clamp(24px, 2.8vw, 42px);
+    }
+
+    .fundamentals-heading p {
+        margin-top: 7px;
+    }
+
+    .fundamentals-definition {
+        padding: 6px 10px;
+    }
+
+    .fundamentals-definition-top {
+        margin-bottom: 3px;
+    }
+
+    .fundamentals-definitions {
+        gap: 7px;
+    }
+
+    .fundamentals-body {
+        padding: 10px 0;
+    }
+
+    .fundamentals-controls {
+        padding-top: 10px;
+    }
+}
+
+@media (max-width: 900px) {
+    .fundamentals-screen {
+        padding-left: 64px;
+        padding-right: 64px;
+    }
+
+    .fundamentals-concepts {
+        gap: 18px;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .fundamentals-definition-top {
+        gap: 7px;
+    }
+
+    .fundamentals-definition h2 {
+        font-size: 15px;
+    }
+
+    .fundamentals-definition p {
+        font-size: 12px;
+    }
+}

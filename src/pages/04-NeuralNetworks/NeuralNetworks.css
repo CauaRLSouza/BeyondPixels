@@ -1,0 +1,582 @@
+.neural-screen {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    row-gap: 20px;
+    width: 100%;
+    height: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 24px clamp(64px, 6vw, 110px) 20px;
+    overflow: hidden;
+}
+
+.neural-breadcrumb {
+    display: block;
+    margin-bottom: 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    color: var(--color-primary);
+}
+
+.neural-heading h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 3.8vw, 64px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: var(--color-text);
+}
+
+.neural-heading h1 span {
+    color: var(--color-primary);
+}
+
+.neural-body {
+    display: grid;
+    grid-template-columns: 0.95fr 1.2fr;
+    align-items: center;
+    gap: clamp(30px, 5vw, 85px);
+    min-height: 0;
+}
+
+.neural-theory {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(16px, 2.4vh, 28px);
+    min-width: 0;
+}
+
+.neural-topic {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.neural-topic-marker {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    margin-top: 9px;
+    background: var(--color-primary);
+    transform: rotate(45deg);
+    box-shadow: 0 0 12px var(--color-glow);
+}
+
+.neural-topic h2 {
+    margin-bottom: 6px;
+    font-family: var(--font-heading);
+    font-size: clamp(18px, 1.55vw, 26px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-text);
+}
+
+.neural-topic p {
+    max-width: 540px;
+    font-size: clamp(14px, 1.15vw, 19px);
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+}
+
+.neural-formula {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-left: 23px;
+    padding: 12px 0 12px 16px;
+    border-left: 2px solid var(--color-primary);
+    background: linear-gradient(
+        90deg,
+        rgba(77, 227, 228, 0.035),
+        transparent
+    );
+}
+
+.neural-formula > span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--color-text-secondary);
+}
+
+.neural-formula strong {
+    font-family: var(--font-mono);
+    font-size: clamp(18px, 1.8vw, 30px);
+    font-weight: 500;
+    color: var(--color-primary);
+}
+
+.neural-formula p {
+    font-size: clamp(12px, 1vw, 16px);
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+}
+
+.neural-demonstration {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 0;
+    max-height: 100%;
+}
+
+.neural-demo-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--color-text-secondary);
+}
+
+.neural-demo-heading strong {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.neural-diagram {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: min(32vh, 330px);
+    min-height: 120px;
+    flex-shrink: 1;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(77, 227, 228, 0.045),
+            transparent 75%
+        ),
+        linear-gradient(
+            rgba(168, 191, 205, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(168, 191, 205, 0.025) 1px,
+            transparent 1px
+        );
+    background-size: auto, 24px 24px, 24px 24px;
+    transition: height 650ms var(--ease-standard);
+}
+
+.neural-diagram-macro {
+    height: min(45vh, 460px);
+}
+
+.neural-diagram > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.neural-svg-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    fill: var(--color-text-secondary);
+}
+
+.neural-parameters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    min-width: 0;
+}
+
+.neural-parameter {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.neural-parameter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.neural-parameter-heading span {
+    font-size: clamp(12px, 0.95vw, 15px);
+    color: var(--color-text-secondary);
+}
+
+.neural-parameter-heading strong {
+    font-family: var(--font-mono);
+    font-size: clamp(14px, 1.15vw, 19px);
+    font-weight: 500;
+}
+
+.neural-parameter input {
+    display: block;
+    width: 100%;
+    height: 5px;
+    appearance: none;
+    border-radius: 3px;
+    background: var(--color-surface);
+}
+
+.neural-parameter input::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--color-background);
+    border-radius: 3px;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.neural-parameter input::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--color-background);
+    border-radius: 3px;
+    background: var(--color-primary);
+}
+
+.neural-parameter-limits {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--color-text-secondary);
+}
+
+.neural-reset-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.neural-button {
+    min-height: 35px;
+    padding: 8px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--color-primary);
+    transition:
+        background 200ms,
+        border-color 200ms,
+        opacity 200ms;
+}
+
+.neural-button:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: rgba(77, 227, 228, 0.08);
+}
+
+.neural-button:disabled {
+    opacity: 0.4;
+}
+
+.neural-calculation {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+}
+
+.neural-calculation span {
+    font-size: clamp(10px, 0.9vw, 14px);
+    color: var(--color-text-secondary);
+}
+
+.neural-calculation strong {
+    flex-shrink: 0;
+    font-size: clamp(16px, 1.5vw, 24px);
+    font-weight: 500;
+    color: var(--color-primary);
+}
+
+.neural-propagation {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.neural-propagation-stages {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.neural-propagation-stages > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 5px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: clamp(10px, 0.9vw, 14px);
+    color: var(--color-text-secondary);
+    transition:
+        background 350ms,
+        border-color 350ms,
+        color 350ms;
+}
+
+.neural-propagation-stages > div > span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    opacity: 0.65;
+}
+
+.neural-propagation-stages .neural-stage-active {
+    border-color: var(--color-primary);
+    background: rgba(77, 227, 228, 0.08);
+    color: var(--color-primary);
+}
+
+.neural-propagation-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.neural-propagation-result > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.neural-propagation-result span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--color-text-secondary);
+}
+
+.neural-propagation-result strong {
+    font-family: var(--font-mono);
+    font-size: clamp(18px, 1.6vw, 26px);
+    font-weight: 500;
+    color: var(--color-primary);
+}
+
+.neural-propagate-button {
+    min-height: 42px;
+    border-color: var(--color-primary);
+    background: rgba(77, 227, 228, 0.06);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+}
+
+.neural-propagation-note {
+    font-size: clamp(12px, 0.95vw, 15px);
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+}
+
+.neural-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+}
+
+.neural-depth {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary);
+}
+
+.neural-depth-bars {
+    display: flex;
+    gap: 5px;
+}
+
+.neural-depth-bars > div {
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(168, 191, 205, 0.15);
+}
+
+.neural-depth-bars .neural-depth-active {
+    background: var(--color-primary);
+    box-shadow: 0 0 8px var(--color-glow);
+}
+
+.neural-zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.neural-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    transition:
+        background 200ms,
+        border-color 200ms,
+        opacity 200ms;
+}
+
+.neural-action svg {
+    width: 20px;
+    height: 20px;
+}
+
+.neural-action:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: rgba(77, 227, 228, 0.08);
+}
+
+.neural-action:disabled {
+    opacity: 0.25;
+}
+
+@media (max-height: 850px) {
+    .neural-screen {
+        row-gap: 16px;
+        padding-bottom: 14px;
+    }
+
+    .neural-heading h1 {
+        font-size: clamp(30px, 3.6vw, 60px);
+    }
+
+    .neural-theory {
+        gap: 16px;
+    }
+
+    .neural-topic h2 {
+        font-size: clamp(17px, 1.45vw, 24px);
+        margin-bottom: 5px;
+    }
+
+    .neural-topic p {
+        font-size: clamp(13px, 1.05vw, 17px);
+    }
+
+    .neural-diagram {
+        height: 28vh;
+    }
+
+    .neural-diagram-macro {
+        height: 39vh;
+    }
+
+    .neural-parameters {
+        gap: 10px 20px;
+    }
+
+    .neural-demonstration {
+        gap: 9px;
+    }
+
+    .neural-formula {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .neural-controls {
+        padding-top: 10px;
+    }
+}
+
+@media (max-height: 700px) {
+    .neural-screen {
+        padding-top: 18px;
+        row-gap: 12px;
+    }
+
+    .neural-heading h1 {
+        font-size: clamp(26px, 3.2vw, 52px);
+    }
+
+    .neural-breadcrumb {
+        margin-bottom: 10px;
+    }
+
+    .neural-theory {
+        gap: 10px;
+    }
+
+    .neural-diagram {
+        height: 24vh;
+    }
+
+    .neural-diagram-macro {
+        height: 32vh;
+    }
+
+    .neural-parameters {
+        gap: 7px 16px;
+    }
+
+    .neural-parameter {
+        gap: 5px;
+    }
+
+    .neural-calculation {
+        padding-top: 8px;
+    }
+
+    .neural-propagation {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .neural-screen {
+        padding-left: 64px;
+        padding-right: 64px;
+    }
+
+    .neural-body {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .neural-topic {
+        gap: 10px;
+    }
+
+    .neural-calculation {
+        flex-wrap: wrap;
+    }
+}
