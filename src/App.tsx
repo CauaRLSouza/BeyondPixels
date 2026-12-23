@@ -1,4 +1,6 @@
-﻿import { AnimatePresence } from "motion/react";
+﻿
+import { AnimatePresence } from "motion/react";
+import { CameraProvider } from "./core/CameraContext";
 
 import {
     NavigationProvider,
@@ -18,10 +20,17 @@ import Fundamentals from "./pages/01-Fundamentals/Fundamentals";
 import Images from "./pages/02-Images/Images";
 import Processing from "./pages/03-Processing/Processing";
 import NeuralNetworks from "./pages/04-NeuralNetworks/NeuralNetworks";
+import Learning from "./pages/05-Learning/Learning.tsx";
+import ConvolutionalNetworks from "./pages/06-ConvolutionalNetworks/ConvolutionalNetworks";
+import Technologies from "./pages/07-Technologies/Technologies";
+import GestureRecognition from "./pages/08-GestureRecognition/GestureRecognition";
+import Sonarix from "./pages/09-Sonarix/Sonarix";
+import References from "./pages/10-References/References";
 
 import "./styles/presentation.css";
 import "./styles/cursor.css";
 import "./styles/exploration.css";
+import "./styles/responsive.css";
 
 function Presentation() {
     const {
@@ -49,6 +58,24 @@ function Presentation() {
 
             case 4:
                 return <NeuralNetworks />;
+
+            case 5:
+                return <Learning />;
+
+            case 6:
+                return <ConvolutionalNetworks />;
+
+            case 7:
+                return <Technologies />;
+
+            case 8:
+                return <GestureRecognition />;
+
+            case 9:
+                return <Sonarix />;
+
+            case 10:
+                return <References />;
 
             default:
                 return <PlaceholderPage page={page} />;
@@ -78,8 +105,10 @@ function Presentation() {
 
 export default function App() {
     return (
-        <NavigationProvider>
-            <Presentation />
-        </NavigationProvider>
+        <CameraProvider>
+            <NavigationProvider>
+                <Presentation />
+            </NavigationProvider>
+        </CameraProvider>
     );
 }

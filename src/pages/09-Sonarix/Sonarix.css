@@ -1,0 +1,221 @@
+
+.sonarix-page {
+    --sonarix-purple: #A855F7;
+    width: min(82%, 1400px);
+    margin: auto;
+    padding: 24px 0;
+    display: grid;
+    gap: clamp(16px, 3vh, 32px);
+    color: var(--color-text);
+    min-width: 0;
+}
+
+.sonarix-heading {
+    text-align: center;
+}
+
+.sonarix-heading > span {
+    color: var(--color-primary);
+    font: 500 13px var(--font-mono);
+    letter-spacing: .18em;
+}
+
+.sonarix-heading h1 {
+    font: 700 clamp(54px, 8vw, 120px)/1.05 var(--font-heading);
+    letter-spacing: -.06em;
+    margin: 8px 0;
+}
+
+.sonarix-heading h1 span {
+    color: var(--sonarix-purple);
+    text-shadow:
+        0 0 8px rgba(168, 85, 247, .7),
+        0 0 18px rgba(168, 85, 247, .5),
+        0 0 36px rgba(168, 85, 247, .35),
+        0 0 55px rgba(168, 85, 247, .2);
+}
+
+.sonarix-heading p {
+    color: var(--color-text-secondary);
+    font-size: clamp(19px, 2vw, 30px);
+}
+
+.sonarix-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    max-width: 960px;
+    width: 100%;
+    margin: auto;
+}
+
+.sonarix-step {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 5px;
+    color: var(--sonarix-purple);
+}
+
+.sonarix-step svg {
+    width: min(100%, 160px);
+    height: clamp(64px, 13vh, 110px);
+    margin-bottom: 6px;
+    filter: none;
+}
+
+.sonarix-step strong {
+    color: var(--color-text);
+    font: 600 clamp(18px, 1.6vw, 25px) var(--font-heading);
+}
+
+.sonarix-step > span {
+    color: var(--color-text-secondary);
+    font-size: 15px;
+}
+
+.sonarix-arrow {
+    color: var(--color-primary);
+    font-size: 30px;
+}
+
+.sonarix-wave {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sonarix-wave 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes sonarix-wave {
+    from {
+        transform: scaleY(.45);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+.sonarix-modes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.sonarix-modes article {
+    display: flex;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: rgba(19, 43, 61, .45);
+}
+
+.sonarix-modes article > span {
+    color: var(--color-primary);
+    font: 500 13px var(--font-mono);
+    padding-top: 4px;
+}
+
+.sonarix-modes h2 {
+    font: 600 22px var(--font-heading);
+    margin-bottom: 5px;
+}
+
+.sonarix-modes p,
+.sonarix-actions p {
+    color: var(--color-text-secondary);
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.sonarix-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 1px solid var(--color-border);
+    padding-top: 14px;
+}
+
+.sonarix-status {
+    color: var(--color-primary);
+    font: 500 12px var(--font-mono);
+    letter-spacing: .05em;
+}
+
+.sonarix-actions p {
+    margin-top: 5px;
+}
+
+.sonarix-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sonarix-buttons button {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: var(--color-text);
+    padding: 10px 14px;
+    font: 500 14px var(--font-body);
+}
+
+.sonarix-buttons button:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+@media (max-height: 750px) and (min-width: 1001px) {
+    .sonarix-page {
+        gap: 16px;
+        padding: 16px 0;
+    }
+
+    .sonarix-heading h1 {
+        font-size: clamp(54px, 7vw, 90px);
+    }
+
+    .sonarix-modes article {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .sonarix-page {
+        width: calc(100% - 80px);
+        margin: 0 auto;
+    }
+
+    .sonarix-modes {
+        grid-template-columns: 1fr;
+    }
+
+    .sonarix-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .sonarix-flow {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .sonarix-arrow {
+        transform: rotate(90deg);
+        justify-self: center;
+    }
+
+    .sonarix-page {
+        width: calc(100% - 68px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sonarix-wave {
+        animation: none;
+    }
+}

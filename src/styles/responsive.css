@@ -1,0 +1,863 @@
+.presentation-viewport {
+    min-width: 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #29495C transparent;
+}
+
+.presentation-viewport > .page-transition {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+}
+
+.opening-screen,
+.fundamentals-screen,
+.images-screen,
+.processing-screen,
+.neural-screen,
+.learning-page {
+    flex: 1 0 auto;
+    height: auto;
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+.fundamentals-screen,
+.images-screen,
+.processing-screen,
+.neural-screen {
+    overflow: visible;
+}
+
+.images-screen,
+.processing-screen,
+.neural-screen {
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
+}
+
+.fundamentals-body {
+    flex: 1 0 auto;
+}
+
+.fundamentals-concepts,
+.fundamentals-visual {
+    height: auto;
+}
+
+.fundamentals-concepts,
+.fundamentals-comparison,
+.images-body,
+.processing-body,
+.neural-body,
+.learning-content {
+    min-width: 0;
+}
+
+.fundamentals-diagram {
+    height: auto;
+    max-height: 410px;
+}
+
+.fundamentals-landscape {
+    height: auto;
+    max-height: none;
+}
+
+.fundamentals-definition p,
+.fundamentals-perception-caption span {
+    font-size: clamp(14px, 1.05vw, 18px);
+}
+
+.images-topic p,
+.processing-topic p,
+.neural-topic p {
+    font-size: clamp(14px, 1.15vw, 19px);
+}
+
+.images-visual {
+    flex-shrink: 0;
+    height: clamp(210px, 37vh, 400px);
+}
+
+.images-level-2 .images-visual {
+    width: 150px;
+    height: 150px;
+    min-height: 150px;
+}
+
+.images-demo-heading,
+.images-demo-info,
+.images-pixel-info,
+.images-rgb-summary,
+.processing-demo-heading,
+.processing-parameter-label,
+.neural-demo-heading,
+.neural-parameter-heading {
+    flex-wrap: wrap;
+}
+
+.images-pixel-data,
+.images-rgb-summary-text {
+    min-width: 0;
+}
+
+.processing-image-stage {
+    flex-shrink: 0;
+    height: clamp(200px, 40vh, 420px);
+}
+
+.processing-level-1 .processing-image-stage {
+    height: clamp(130px, 24vh, 240px);
+}
+
+.processing-kernel-operation {
+    justify-content: safe center;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.processing-kernel-operation > * {
+    flex-shrink: 0;
+}
+
+.processing-matrix {
+    width: clamp(105px, 9vw, 144px);
+}
+
+.processing-matrix input,
+.processing-weights > div {
+    font-size: clamp(12px, 1vw, 15px);
+}
+
+.processing-calculation {
+    flex-wrap: wrap;
+}
+
+.neural-demonstration {
+    max-height: none;
+}
+
+.neural-diagram {
+    flex-shrink: 0;
+    height: clamp(240px, 32vh, 330px);
+}
+
+.neural-diagram-macro {
+    height: clamp(300px, 45vh, 460px);
+}
+
+.neural-calculation,
+.neural-propagation-result {
+    flex-wrap: wrap;
+}
+
+.learning-page {
+    width: min(calc(100% - 128px), 1600px);
+    container-type: normal;
+    grid-template-rows: auto minmax(min-content, 1fr);
+    gap: 24px;
+}
+
+.learning-heading h1 {
+    font-size: clamp(32px, 3.8vw, 64px);
+}
+
+.learning-page .learning-content {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 36px;
+}
+
+.learning-theory {
+    height: auto;
+    gap: clamp(12px, 2vh, 22px);
+}
+
+.learning-topic h2 {
+    font-size: clamp(18px, 1.65vw, 30px);
+}
+
+.learning-topic p {
+    font-size: clamp(14px, 1.15vw, 20px);
+    line-height: 1.4;
+}
+
+.learning-formula {
+    padding: 10px 16px;
+}
+
+.learning-formula strong {
+    font-size: clamp(18px, 1.6vw, 30px);
+}
+
+.learning-formula p {
+    font-size: clamp(13px, 0.95vw, 17px);
+}
+
+.learning-experiment {
+    height: auto;
+    gap: 8px;
+}
+
+.learning-page button {
+    min-height: 38px;
+    font-size: 16px;
+}
+
+.learning-diagram {
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+.learning-page .learning-diagram svg {
+    display: block;
+    width: 100%;
+    height: clamp(150px, 18vh, 190px);
+    max-height: none;
+}
+
+.learning-page .learning-node-value {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.learning-page .learning-node-sigma {
+    font-size: 36px;
+}
+
+.learning-page .learning-node-small {
+    font-size: 17px;
+}
+
+.learning-page .learning-node-label {
+    font-size: 17px;
+    letter-spacing: 0.5px;
+}
+
+.learning-page .learning-weight-value {
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.learning-page .learning-target {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.learning-chart {
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+.learning-page .learning-chart svg {
+    display: block;
+    width: 100%;
+    height: clamp(130px, 15vh, 160px);
+    max-height: none;
+}
+
+.learning-page .learning-chart-label {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.learning-chart-header {
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.learning-page .learning-chart-header span {
+    font-size: 15px;
+}
+
+.learning-page .learning-chart-header strong {
+    font-size: 22px;
+}
+
+.learning-page .learning-metric span {
+    font-size: 15px;
+}
+
+.learning-page .learning-metric strong {
+    font-size: clamp(32px, 2.4vw, 44px);
+}
+
+.learning-page .learning-cycle > div {
+    font-size: 15px;
+    padding: 8px 5px;
+}
+
+.learning-page .learning-cycle > div span {
+    font-size: 12px;
+}
+
+.learning-page .learning-rate > div:first-child span {
+    font-size: 15px;
+}
+
+.learning-page .learning-rate strong {
+    font-size: 25px;
+}
+
+.learning-page .learning-range-labels {
+    font-size: 13px;
+}
+
+.learning-page .learning-weight-update {
+    flex-wrap: wrap;
+    font-size: 21px;
+    gap: 12px;
+}
+
+.learning-page .learning-weight-update > span:first-child {
+    font-size: 14px;
+}
+
+.learning-page .learning-mode button,
+.learning-page .learning-actions button {
+    font-size: 16px;
+    min-height: 38px;
+}
+
+.learning-inference {
+    gap: 14px;
+}
+
+.learning-inference h2 {
+    font-size: clamp(23px, 2vw, 36px);
+}
+
+.learning-inference p {
+    font-size: clamp(14px, 1vw, 18px);
+}
+
+.learning-inference-values > div {
+    padding: 12px;
+    min-width: 0;
+}
+
+.learning-page .learning-inference-values span,
+.learning-page .learning-inference-result > span {
+    font-size: 15px;
+}
+
+.learning-page .learning-inference-values strong {
+    font-size: 32px;
+}
+
+.learning-inference-result {
+    padding: 14px;
+}
+
+.learning-page .learning-inference-result strong {
+    font-size: 44px;
+}
+
+.fundamentals-controls,
+.images-controls,
+.processing-controls,
+.neural-controls {
+    flex-wrap: wrap;
+}
+
+.images-depth,
+.processing-depth,
+.neural-depth,
+.fundamentals-step-indicator {
+    flex-wrap: wrap;
+}
+
+.presentation-header,
+.presentation-footer {
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1100px) {
+    .fundamentals-screen,
+    .images-screen,
+    .processing-screen,
+    .neural-screen {
+        padding-left: 56px;
+        padding-right: 56px;
+    }
+
+    .learning-page {
+        width: calc(100% - 112px);
+    }
+
+    .fundamentals-concepts,
+    .images-body,
+    .processing-body,
+    .neural-body,
+    .learning-page .learning-content {
+        gap: 28px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .fundamentals-concepts,
+    .images-body,
+    .processing-body,
+    .neural-body,
+    .learning-page .learning-content {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 32px;
+    }
+
+    .fundamentals-heading h1,
+    .images-heading h1,
+    .processing-heading h1,
+    .neural-heading h1,
+    .learning-heading h1 {
+        font-size: clamp(32px, 5vw, 48px);
+    }
+
+    .fundamentals-definition h2,
+    .images-topic h2,
+    .processing-topic h2,
+    .neural-topic h2,
+    .learning-topic h2 {
+        font-size: 21px;
+    }
+
+    .fundamentals-heading p,
+    .fundamentals-definition p,
+    .images-topic p,
+    .processing-topic p,
+    .neural-topic p,
+    .learning-topic p {
+        font-size: 16px;
+    }
+
+    .fundamentals-visual {
+        min-height: 260px;
+    }
+
+    .fundamentals-diagram {
+        max-width: 540px;
+        max-height: none;
+    }
+
+    .fundamentals-definitions {
+        gap: 14px;
+    }
+
+    .images-theory,
+    .processing-theory,
+    .neural-theory,
+    .learning-theory {
+        gap: 20px;
+    }
+
+    .images-visual {
+        height: 320px;
+    }
+
+    .images-level-2 .images-visual {
+        width: 160px;
+        height: 160px;
+    }
+
+    .images-rgb-sliders {
+        gap: 16px;
+    }
+
+    .images-channel-heading strong {
+        font-size: 22px;
+    }
+
+    .processing-image-stage {
+        height: 320px;
+    }
+
+    .processing-level-1 .processing-image-stage {
+        height: 210px;
+    }
+
+    .processing-filter-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .processing-filter-buttons button,
+    .processing-example-buttons button {
+        font-size: 14px;
+        min-height: 36px;
+    }
+
+    .neural-diagram {
+        height: 300px;
+    }
+
+    .neural-diagram-macro {
+        height: 380px;
+    }
+
+    .neural-parameters {
+        gap: 20px;
+    }
+
+    .neural-parameter-heading span {
+        font-size: 14px;
+    }
+
+    .learning-page {
+        gap: 28px;
+    }
+
+    .learning-experiment {
+        gap: 14px;
+    }
+
+    .learning-page .learning-chart svg,
+    .learning-page .learning-diagram svg {
+        height: auto;
+        max-height: none;
+    }
+
+    .learning-page button {
+        font-size: 16px;
+        min-height: 38px;
+    }
+
+    .learning-page .learning-cycle > div {
+        font-size: 15px;
+    }
+
+    .learning-metrics {
+        gap: 12px;
+    }
+
+    .learning-page .learning-weight-update {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    .fundamentals-screen,
+    .images-screen,
+    .processing-screen,
+    .neural-screen {
+        padding: 24px 40px;
+    }
+
+    .images-level-1,
+    .images-level-2,
+    .processing-level-1 {
+        padding-top: 76px;
+    }
+
+    .learning-page {
+        width: calc(100% - 80px);
+        padding: 24px 0;
+    }
+
+    .fundamentals-comparison {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .fundamentals-comparison-arrow {
+        width: 32px;
+        margin: 0 auto;
+        transform: rotate(90deg);
+    }
+
+    .fundamentals-perception-panel {
+        width: 100%;
+    }
+
+    .fundamentals-controls,
+    .images-controls,
+    .processing-controls,
+    .neural-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .fundamentals-control-buttons,
+    .images-zoom-controls,
+    .processing-zoom-controls,
+    .neural-zoom-controls {
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .images-action,
+    .processing-action,
+    .neural-action {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .images-visual {
+        height: 250px;
+    }
+
+    .processing-image-stage {
+        height: 280px;
+    }
+
+    .neural-propagation-stages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .navigation-arrow {
+        width: 30px;
+        height: 52px;
+    }
+
+    .navigation-arrow:first-of-type {
+        left: 4px;
+    }
+
+    .navigation-arrow:last-of-type {
+        right: 4px;
+    }
+
+    .presentation-header {
+        height: auto;
+        padding: 12px 16px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .presentation-footer {
+        height: auto;
+        min-height: 42px;
+        padding: 8px 16px;
+        gap: 8px;
+    }
+
+    .opening-screen {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 20px 0;
+    }
+
+    .opening-content {
+        flex: 1 0 auto;
+        padding: 20px 14px;
+    }
+
+    .opening-title {
+        font-size: clamp(36px, 10vw, 66px);
+        letter-spacing: 0.02em;
+    }
+
+    .opening-pixels-word {
+        letter-spacing: 0.06em;
+    }
+
+    .opening-authors {
+        font-size: 18px;
+        line-height: 1.5;
+        letter-spacing: 0.04em;
+    }
+
+    .opening-footer {
+        position: relative;
+        inset: auto;
+        align-self: flex-end;
+        padding: 12px 16px;
+        text-align: right;
+    }
+}
+
+@media (max-width: 480px) {
+    .fundamentals-screen,
+    .images-screen,
+    .processing-screen,
+    .neural-screen,
+    .learning-page {
+        overflow-wrap: anywhere;
+    }
+
+    .fundamentals-screen,
+    .images-screen,
+    .processing-screen,
+    .neural-screen {
+        padding-left: 34px;
+        padding-right: 34px;
+    }
+
+    .learning-page {
+        width: calc(100% - 68px);
+    }
+
+    .fundamentals-heading h1,
+    .images-heading h1,
+    .processing-heading h1,
+    .neural-heading h1,
+    .learning-heading h1 {
+        font-size: 30px;
+    }
+
+    .fundamentals-visual {
+        min-height: 0;
+        align-items: stretch;
+        overflow-x: auto;
+    }
+
+    .fundamentals-diagram {
+        min-width: 340px;
+    }
+
+    .images-topic,
+    .processing-topic,
+    .neural-topic {
+        gap: 10px;
+    }
+
+    .images-theory-formula,
+    .processing-filter-description,
+    .processing-kernel-formula,
+    .neural-formula,
+    .learning-formula {
+        margin-left: 0;
+    }
+
+    .images-demo-info,
+    .images-rgb-summary {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .images-depth-bars > div,
+    .processing-depth-bars > div,
+    .neural-depth-bars > div {
+        width: 16px;
+    }
+
+    .images-level-2 .images-visual {
+        width: min(150px, 100%);
+        aspect-ratio: 1;
+        height: auto;
+        min-height: 0;
+    }
+
+    .processing-image-stage {
+        height: 240px;
+    }
+
+    .processing-original-label,
+    .processing-result-label {
+        padding: 4px 5px;
+        font-size: 8px;
+    }
+
+    .neural-diagram {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+
+    .neural-diagram > svg {
+        min-width: 460px;
+        flex-shrink: 0;
+    }
+
+    .neural-parameters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .neural-calculation,
+    .neural-propagation-result {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .learning-diagram,
+    .learning-chart {
+        overflow-x: auto;
+    }
+
+    .learning-page .learning-diagram svg {
+        min-width: 520px;
+        max-height: none;
+    }
+
+    .learning-page .learning-chart svg {
+        min-width: 460px;
+        max-height: none;
+    }
+
+    .learning-metrics,
+    .learning-inference-values {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .learning-metric {
+        padding: 8px 12px;
+    }
+
+    .learning-cycle,
+    .learning-actions,
+    .learning-mode {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .learning-weight-update {
+        align-items: flex-start;
+    }
+
+    .learning-rate > div:first-child {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .presentation-footer {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .opening-title {
+        font-size: clamp(32px, 10vw, 48px);
+    }
+
+    .opening-authors {
+        font-size: 16px;
+    }
+
+    .opening-subtitle {
+        font-size: 14px;
+    }
+
+    .opening-start {
+        padding: 12px;
+        gap: 8px;
+        max-width: 100%;
+    }
+}
+
+@media (max-height: 280px) {
+    .presentation-header,
+    .presentation-footer {
+        display: none;
+    }
+
+    .opening-screen {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .opening-content {
+        padding-bottom: 40px;
+    }
+
+    .opening-footer {
+        position: relative;
+        inset: auto;
+        text-align: center;
+        padding: 10px;
+    }
+}

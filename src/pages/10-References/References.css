@@ -1,0 +1,756 @@
+
+.references-page {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text);
+    overflow: hidden;
+}
+
+.references-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+.references-content {
+    position: relative;
+    width: min(82%, 1200px);
+    margin: auto;
+    padding: 24px 0;
+    display: grid;
+    gap: clamp(16px, 2.5vh, 28px);
+}
+
+.references-heading {
+    text-align: center;
+    animation: references-reveal .8s ease-out both;
+}
+
+.references-heading > span {
+    color: var(--color-primary);
+    font: 500 12px var(--font-mono);
+    letter-spacing: .18em;
+}
+
+.references-heading h1 {
+    font: 700 clamp(38px, 4.5vw, 68px)/1.1 var(--font-heading);
+    letter-spacing: -.04em;
+    margin: 8px 0;
+}
+
+.references-heading p {
+    color: var(--color-text-secondary);
+    font: 400 clamp(15px, 1.3vw, 19px) var(--font-body);
+}
+
+.references-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 4px;
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    background: rgba(19, 43, 61, .3);
+    animation: references-reveal .7s .1s ease-out both;
+}
+
+.references-tab {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: 500 13px var(--font-body);
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+
+.references-tab:hover {
+    color: var(--color-text);
+}
+
+.references-tab.active {
+    color: var(--color-primary);
+}
+
+.references-tab:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.references-tab-indicator {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid rgba(77, 227, 228, .2);
+    border-radius: 6px;
+    background: rgba(77, 227, 228, .08);
+    pointer-events: none;
+}
+
+.references-tab-label {
+    position: relative;
+}
+
+.references-tab-count {
+    position: relative;
+    min-width: 20px;
+    padding: 3px 5px;
+    border-radius: 4px;
+    background: rgba(168, 191, 205, .08);
+    color: var(--color-text-secondary);
+    font: 500 10px var(--font-mono);
+    text-align: center;
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+.references-tab.active .references-tab-count {
+    background: rgba(77, 227, 228, .1);
+    color: var(--color-primary);
+}
+
+.references-list-container {
+    min-width: 0;
+    min-height: 418px;
+}
+
+.references-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.references-grid > .references-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.references-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 96px;
+    padding: 13px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: rgba(19, 43, 61, .48);
+    color: var(--color-text);
+    text-decoration: none;
+    transition:
+        border-color .25s ease,
+        background .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+    animation: references-reveal .4s ease-out both;
+}
+
+.references-card:hover,
+.references-card:focus-visible {
+    border-color: rgba(77, 227, 228, .65);
+    background: rgba(19, 43, 61, .85);
+    transform: translateY(-2px);
+    box-shadow: 0 0 24px rgba(77, 227, 228, .04);
+}
+
+.references-card:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.references-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.references-card-category {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    color: var(--color-primary);
+    font: 500 10px var(--font-mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.references-card-number {
+    color: var(--color-primary);
+}
+
+.references-card-separator {
+    color: var(--color-text-secondary);
+    opacity: .4;
+}
+
+.references-external-icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary);
+    opacity: .55;
+    transition:
+        opacity .25s ease,
+        transform .25s ease;
+}
+
+.references-card:hover .references-external-icon,
+.references-card:focus-visible .references-external-icon {
+    opacity: 1;
+    transform: translate(2px, -2px);
+}
+
+.references-card h2 {
+    color: var(--color-text);
+    font: 600 clamp(15px, 1.3vw, 20px)/1.3 var(--font-heading);
+    letter-spacing: -.015em;
+    margin: 0;
+}
+
+.references-card-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+}
+
+.references-card-authors {
+    color: var(--color-text-secondary);
+    font: 400 12px/1.4 var(--font-body);
+    margin: 0;
+}
+
+.references-card-publication {
+    color: var(--color-text-secondary);
+    font: 400 11px/1.4 var(--font-body);
+    opacity: .65;
+    margin: 0;
+}
+
+.references-card-publication::before {
+    content: "·";
+    margin-right: 8px;
+}
+
+.references-grid-technology {
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    min-height: 418px;
+}
+
+.references-grid-technology .references-card {
+    padding: 20px 24px;
+}
+
+.references-grid-technology .references-card h2 {
+    font-size: clamp(22px, 2vw, 30px);
+}
+
+.references-grid-technology .references-card-category {
+    font-size: 11px;
+}
+
+.references-grid-technology .references-card-authors {
+    font-size: 13px;
+}
+
+.references-grid-technology .references-card-publication {
+    font-size: 12px;
+}
+
+.references-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    animation: references-reveal .8s .5s ease-out both;
+}
+
+.references-footer-line {
+    width: 100%;
+    height: 1px;
+    margin-bottom: 4px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(77, 227, 228, .18),
+        transparent
+    );
+}
+
+.references-footer-label {
+    color: var(--color-text-secondary);
+    font: 500 10px var(--font-mono);
+    letter-spacing: .2em;
+    opacity: .65;
+}
+
+.references-authors {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.references-authors span {
+    color: var(--color-text-secondary);
+    font: 500 11px var(--font-body);
+    letter-spacing: .09em;
+}
+
+.references-network-left,
+.references-network-right {
+    position: absolute;
+    top: 50%;
+    width: clamp(190px, 24vw, 380px);
+    pointer-events: none;
+}
+
+.references-network-left {
+    left: -5%;
+    transform: translateY(-50%);
+    mask-image: linear-gradient(
+        90deg,
+        #000 0%,
+        #000 30%,
+        transparent 100%
+    );
+}
+
+.references-network-right {
+    right: -5%;
+    transform: translateY(-50%) scaleX(-1);
+    mask-image: linear-gradient(
+        90deg,
+        #000 0%,
+        #000 30%,
+        transparent 100%
+    );
+}
+
+.references-neural-network {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.references-neural-connection {
+    stroke: var(--color-primary);
+    stroke-width: .7;
+    opacity: .09;
+}
+
+.references-neural-node {
+    fill: var(--color-primary);
+    opacity: .13;
+    animation: references-node-pulse 6s ease-in-out infinite;
+}
+
+.references-neural-signal {
+    stroke: var(--color-primary);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 4 96;
+    stroke-dashoffset: 100;
+    opacity: .17;
+    animation: references-signal-flow 8s linear infinite;
+}
+
+.references-detection {
+    position: absolute;
+    width: 64px;
+    height: 82px;
+    pointer-events: none;
+    animation: references-detection-pulse 12s ease-in-out infinite;
+}
+
+.references-detection-one {
+    top: 12%;
+    right: 5%;
+}
+
+.references-detection-two {
+    bottom: 14%;
+    left: 5%;
+    width: 48px;
+    height: 62px;
+    animation-delay: -6s;
+}
+
+.references-detection-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(77, 227, 228, .05);
+}
+
+.references-detection-label {
+    position: absolute;
+    top: -15px;
+    left: 0;
+    color: var(--color-primary);
+    font: 400 8px var(--font-mono);
+    letter-spacing: .1em;
+    opacity: .6;
+}
+
+.references-corner {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--color-primary);
+    border-style: solid;
+    border-width: 0;
+}
+
+.references-corner.top-left {
+    top: 0;
+    left: 0;
+    border-top-width: 1px;
+    border-left-width: 1px;
+}
+
+.references-corner.top-right {
+    top: 0;
+    right: 0;
+    border-top-width: 1px;
+    border-right-width: 1px;
+}
+
+.references-corner.bottom-left {
+    bottom: 0;
+    left: 0;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+}
+
+.references-corner.bottom-right {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+}
+
+.references-detection-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    transform: translate(-50%, -50%);
+}
+
+.references-detection-center::before,
+.references-detection-center::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: var(--color-primary);
+    transform: translate(-50%, -50%);
+}
+
+.references-detection-center::before {
+    width: 10px;
+    height: 1px;
+}
+
+.references-detection-center::after {
+    width: 1px;
+    height: 10px;
+}
+
+.references-detection-scan {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-primary),
+        transparent
+    );
+    animation: references-scan 7s ease-in-out infinite;
+}
+
+.references-pixels {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.references-pixel {
+    fill: var(--color-primary);
+    opacity: .04;
+    animation: references-pixel-pulse 8s ease-in-out infinite;
+}
+
+@keyframes references-reveal {
+    from {
+        opacity: 0;
+        translate: 0 8px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes references-node-pulse {
+    0%,
+    100% {
+        opacity: .07;
+    }
+
+    50% {
+        opacity: .2;
+    }
+}
+
+@keyframes references-signal-flow {
+    from {
+        stroke-dashoffset: 100;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes references-detection-pulse {
+    0%,
+    100% {
+        opacity: .025;
+    }
+
+    50% {
+        opacity: .12;
+    }
+}
+
+@keyframes references-scan {
+    0% {
+        top: 0;
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .7;
+    }
+
+    85% {
+        opacity: .7;
+    }
+
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes references-pixel-pulse {
+    0%,
+    100% {
+        opacity: .015;
+    }
+
+    50% {
+        opacity: .075;
+    }
+}
+
+@media (max-height: 800px) and (min-width: 1001px) {
+    .references-content {
+        padding: 16px 0;
+        gap: 16px;
+    }
+
+    .references-heading h1 {
+        font-size: clamp(36px, 4vw, 56px);
+        margin: 6px 0;
+    }
+
+    .references-heading p {
+        font-size: 15px;
+    }
+
+    .references-tab {
+        padding: 8px 14px;
+    }
+
+    .references-card {
+        min-height: 84px;
+        padding: 10px 15px;
+        gap: 4px;
+    }
+
+    .references-list-container {
+        min-height: 366px;
+    }
+
+    .references-grid-technology {
+        min-height: 366px;
+    }
+
+    .references-footer {
+        gap: 6px;
+    }
+
+    .references-footer-line {
+        margin-bottom: 2px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .references-content {
+        width: calc(100% - 80px);
+    }
+
+    .references-list-container {
+        min-height: 0;
+    }
+
+    .references-grid-technology {
+        min-height: 0;
+    }
+
+    .references-card {
+        padding: 14px;
+    }
+
+    .references-card-details {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+    }
+
+    .references-card-publication::before {
+        content: none;
+    }
+
+    .references-network-left,
+    .references-network-right {
+        opacity: .65;
+    }
+}
+
+@media (max-width: 700px) {
+    .references-content {
+        width: calc(100% - 68px);
+        gap: 20px;
+        padding: 24px 0;
+    }
+
+    .references-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .references-grid-technology {
+        grid-template-rows: none;
+    }
+
+    .references-tabs {
+        width: 100%;
+    }
+
+    .references-tab {
+        flex: 1;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 10px 8px;
+        font-size: 11px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .references-card {
+        min-height: 100px;
+    }
+
+    .references-heading > span {
+        font-size: 10px;
+        letter-spacing: .1em;
+    }
+
+    .references-card-category {
+        font-size: 9px;
+    }
+
+    .references-authors span {
+        font-size: 10px;
+    }
+
+    .references-detection {
+        display: none;
+    }
+
+    .references-network-left,
+    .references-network-right {
+        opacity: .4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .references-heading,
+    .references-tabs,
+    .references-card,
+    .references-footer,
+    .references-neural-node,
+    .references-neural-signal,
+    .references-detection,
+    .references-detection-scan,
+    .references-pixel {
+        animation: none;
+    }
+
+    .references-card,
+    .references-tab,
+    .references-tab-count,
+    .references-external-icon {
+        transition: none;
+    }
+
+    .references-card:hover,
+    .references-card:focus-visible {
+        transform: none;
+    }
+
+    .references-neural-signal,
+    .references-detection-scan {
+        display: none;
+    }
+
+    .references-detection {
+        opacity: .06;
+    }
+}
