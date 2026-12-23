@@ -580,3 +580,91 @@
         flex-wrap: wrap;
     }
 }
+@media (min-width: 1001px) {
+    .neural-screen.neural-screen {
+        row-gap: 8px;
+        padding-top: 10px;
+        padding-bottom: 8px;
+    }
+
+    .neural-screen .neural-heading h1 {
+        font-size: clamp(28px, 2.8vw, 48px);
+    }
+
+    .neural-screen .neural-breadcrumb {
+        margin-bottom: 5px;
+    }
+
+    .neural-screen .neural-body {
+        gap: clamp(24px, 4vw, 64px);
+    }
+
+    .neural-screen .neural-demonstration {
+        gap: 6px;
+    }
+
+    .neural-screen .neural-diagram {
+        height: clamp(140px, calc(100vh - 540px), 235px);
+        min-height: 0;
+    }
+
+    .neural-screen .neural-diagram-macro {
+        height: clamp(160px, calc(100vh - 490px), 255px);
+    }
+
+    .neural-screen .neural-parameters {
+        gap: 6px 20px;
+    }
+
+    .neural-screen .neural-parameter {
+        gap: 4px;
+    }
+
+    .neural-screen .neural-calculation {
+        padding-top: 5px;
+    }
+
+    .neural-screen .neural-theory {
+        gap: 10px;
+    }
+
+    .neural-screen .neural-topic p {
+        font-size: clamp(14px, 1.05vw, 18px);
+    }
+
+    .neural-screen .neural-formula {
+        gap: 5px;
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .neural-screen .neural-propagation {
+        gap: 6px;
+    }
+
+    .neural-screen .neural-propagation-stages > div {
+        padding: 6px 5px;
+    }
+
+    .neural-screen .neural-propagation-result {
+        padding: 6px 0;
+    }
+
+    .neural-screen .neural-propagation-result > div {
+        gap: 3px;
+    }
+
+    .neural-screen .neural-propagate-button {
+        min-height: 34px;
+        padding: 6px 12px;
+    }
+
+    .neural-screen .neural-controls {
+        padding-top: 6px;
+    }
+
+    .neural-screen .neural-action {
+        min-height: 34px;
+        padding: 6px 12px;
+    }
+}

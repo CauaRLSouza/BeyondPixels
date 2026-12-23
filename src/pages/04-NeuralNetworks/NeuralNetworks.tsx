@@ -139,7 +139,10 @@ function Parameter({
 export default function NeuralNetworks() {
     const isPresent = useIsPresent();
 
-    const [macro, setMacro] = useState(false);
+    const [level, setLevel] = useState(0);
+    const macro = level > 0;
+    const deep = level === 2;
+    const [deepStep, setDeepStep] = useState(0);
 
     const [x1, setX1] = useState(0.8);
     const [x2, setX2] = useState(0.4);
@@ -185,17 +188,18 @@ export default function NeuralNetworks() {
     ];
 
     function zoomOut() {
-        if (macro) return;
+        if (level === 2) return;
 
-        setMacro(true);
+        setLevel(value => Math.min(2, value + 1));
+        setDeepStep(0);
         setStage(-1);
         setRunning(false);
     }
 
     function zoomIn() {
-        if (!macro) return;
+        if (level === 0) return;
 
-        setMacro(false);
+        setLevel(value => Math.max(0, value - 1));
         setStage(-1);
         setRunning(false);
     }
@@ -234,7 +238,11 @@ export default function NeuralNetworks() {
         setRunning(false);
     }
 
-    const currentTopics = macro
+    const currentTopics = deep ? [
+        { title: "Profundidade", description: "Múltiplas camadas ocultas compõem transformações sucessivas dos dados." },
+        { title: "Representações hierárquicas", description: "Em modelos de visão, camadas podem aprender características simples e combiná-las em padrões mais complexos." },
+        { title: "Predição", description: "A representação final alimenta a saída do modelo, como uma classificação." }
+    ] : macro
         ? topics.network
         : topics.neuron;
 
@@ -243,7 +251,7 @@ export default function NeuralNetworks() {
             <header className="neural-heading">
                 <AnimatePresence mode="wait">
                     <motion.div
-                        key={macro ? "network" : "neuron"}
+                        key={level}
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
@@ -255,7 +263,7 @@ export default function NeuralNetworks() {
                         </span>
 
                         <h1>
-                            {macro ? (
+                            {deep ? <>Da rede ao <span>aprendizado profundo.</span></> : macro ? (
                                 <>
                                     De um neurônio a uma{" "}
                                     <span>rede.</span>
@@ -274,7 +282,7 @@ export default function NeuralNetworks() {
             <div className="neural-body">
                 <AnimatePresence mode="wait">
                     <motion.div
-                        key={macro ? "network-theory" : "neuron-theory"}
+                        key={level}
                         className="neural-theory"
                         initial={{ opacity: 0, x: -15 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -303,19 +311,19 @@ export default function NeuralNetworks() {
 
                         <div className="neural-formula">
                             <span>
-                                {macro
+                                {deep ? "DEEP LEARNING" : macro
                                     ? "ARQUITETURA DA REDE"
                                     : "MODELO MATEMÁTICO"}
                             </span>
 
                             <strong>
-                                {macro
+                                {deep ? "fₙ(…f₂(f₁(x)))" : macro
                                     ? "2 → 4 → 3 → 2"
                                     : "z = Σ(xᵢ × wᵢ) + b"}
                             </strong>
 
                             <p>
-                                {macro
+                                {deep ? "Composição de transformações" : macro
                                     ? "Entrada → camadas ocultas → saída"
                                     : "ReLU(z) = max(0, z)"}
                             </p>
@@ -326,13 +334,13 @@ export default function NeuralNetworks() {
                 <div className="neural-demonstration">
                     <div className="neural-demo-heading">
                         <span>
-                            {macro
+                            {deep ? "REPRESENTAÇÕES HIERÁRQUICAS" : macro
                                 ? "REDE NEURAL ARTIFICIAL"
                                 : "MODELO INTERATIVO"}
                         </span>
 
                         <strong>
-                            {macro
+                            {deep ? "EXEMPLO CONCEITUAL" : macro
                                 ? "9 NEURÔNIOS"
                                 : "NEURÔNIO H₁,₂"}
                         </strong>
@@ -343,7 +351,16 @@ export default function NeuralNetworks() {
                             macro ? "neural-diagram-macro" : ""
                         }`}
                     >
-                        <motion.svg
+                        {deep ? <motion.svg key="deep" viewBox="0 0 840 300" initial={{opacity:0, scale:1.12}} animate={{opacity:1, scale:1}} transition={{duration:0.6}} >
+                            {["Pixels", "Bordas", "Formas", "Partes", "Objeto"].map((label, i) => (
+                                <g key={label} opacity={i <= deepStep ? 1 : 0.35} onClick={() => setDeepStep(i)} data-interactive="true">
+                                    {i < 4 && <path d={`M${145+i*165} 135h28l-7 -7m7 7l-7 7`} fill="none" stroke="#4DE3E4" strokeWidth="2"/>}
+                                    <rect x={15+i*165} y="55" width="130" height="160" rx="8" fill="#132B3D" stroke={i === deepStep ? "#FFD174" : "#5388FB"}/>
+                                    {i === 0 ? Array.from({length:36}, (_, j) => <rect key={j} x={35+j%6*15} y={85+Math.floor(j/6)*15} width="13" height="13" fill={(j%6>=1 && j%6<=4 && Math.floor(j/6)>=1 && Math.floor(j/6)<=4) ? "#4DE3E4" : "#29495C"}/>) : i === 1 ? <path d="M200 170V95H285V170Z" fill="none" stroke="#4DE3E4" strokeWidth="5" strokeDasharray="15 5"/> : i === 2 ? <rect x="370" y="90" width="80" height="80" rx="3" fill="none" stroke="#4DE3E4" strokeWidth="5"/> : i === 3 ? <g fill="none" stroke="#4DE3E4" strokeWidth="4"><rect x="535" y="95" width="80" height="75"/><path d="M535 95l40 -30 40 30M565 170v-35h20v35"/></g> : <g fill="none" stroke="#5DE1A2" strokeWidth="4"><path d="M700 120l45 -40 45 40M710 113v65h70v-65M735 178v-38h20v38"/></g>}
+                                    <text x={80+i*165} y="245" textAnchor="middle" fill="#F1F7FA" fontSize="20">{label}</text>
+                                </g>
+                            ))}
+                        </motion.svg> : <motion.svg
                             viewBox="0 0 520 380"
                             initial={false}
                             animate={{
@@ -760,11 +777,16 @@ export default function NeuralNetworks() {
                                     </text>
                                 ))}
                             </motion.g>
-                        </motion.svg>
+                        </motion.svg>}
                     </div>
 
                     <AnimatePresence mode="wait">
-                        {!macro ? (
+                        {deep ? (
+                            <motion.div key="deep-controls" className="neural-propagation" initial={{opacity:0}} animate={{opacity:1}}>
+                                <div className="neural-propagation-result"><div><span>ETAPA {deepStep + 1} / 5</span><strong>{["Pixels", "Bordas", "Formas", "Partes", "Objeto"][deepStep]}</strong></div><button className="neural-button neural-propagate-button" onClick={() => setDeepStep(value => (value + 1) % 5)}>{deepStep === 4 ? "REINICIAR" : "PRÓXIMA REPRESENTAÇÃO"}</button></div>
+                                <p className="neural-propagation-note">À medida que a informação atravessa as camadas da rede, características simples, como bordas e contornos, são combinadas para formar representações mais complexas.</p>
+                            </motion.div>
+                        ) : !macro ? (
                             <motion.div
                                 key="parameters"
                                 className="neural-parameters"
@@ -896,21 +918,15 @@ export default function NeuralNetworks() {
             <footer className="neural-controls">
                 <div className="neural-depth">
                     <span>
-                        {macro
+                        {deep ? "VISÃO PROFUNDA" : macro
                             ? "VISÃO DA REDE"
                             : "VISÃO DO NEURÔNIO"}
                     </span>
 
                     <div className="neural-depth-bars">
-                        <div className="neural-depth-active" />
-
-                        <div
-                            className={
-                                !macro
-                                    ? "neural-depth-active"
-                                    : ""
-                            }
-                        />
+                        {[0, 1, 2].map(index => (
+                            <div key={index} className={index <= 2 - level ? "neural-depth-active" : ""} />
+                        ))}
                     </div>
                 </div>
 
@@ -918,7 +934,7 @@ export default function NeuralNetworks() {
                     <button
                         className="neural-action"
                         onClick={zoomOut}
-                        disabled={macro}
+                        disabled={level === 2}
                     >
                         <ZoomIcon out />
                         AFASTAR
@@ -927,7 +943,7 @@ export default function NeuralNetworks() {
                     <button
                         className="neural-action"
                         onClick={zoomIn}
-                        disabled={!macro}
+                        disabled={level === 0}
                     >
                         <ZoomIcon />
                         APROXIMAR
